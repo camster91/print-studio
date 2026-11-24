@@ -5,6 +5,7 @@ import Photo from '../components/Photo.astro';
 import { products } from '../lib/products';
 
 const forBiz = ['qr-review-stand', 'desk-nameplate'].map((s) => products.find((p) => p.slug === s)!);
+const keychains = { name: 'NFC Tap Keychains', price: 'Bulk pricing — contact for a quote' };
 const extras = [
   { title: 'NFC Tap Stand', text: 'Customers tap their phone. No camera needed.', price: '$40' },
   { title: 'Table Numbers', text: 'Your colours and logo. Sets of 10+.', price: '$8 each' },
@@ -26,12 +27,13 @@ const steps = [
 ];
 ---
 
-<BaseLayout title="Custom QR & NFC Stands for Toronto Businesses" description="Branded QR and NFC review stands, nameplates, table numbers and logo signs for Toronto businesses. Free sample first.">
+<BaseLayout title="Custom QR & NFC Stands for Toronto Businesses" description="Branded QR and NFC review stands, nameplates, table numbers, NFC Tap Keychains and logo signs for Toronto businesses. Free sample first.">
   <section class="container grid-2 hero">
     <div class="stack gap-24">
       <p class="mono-m kicker">For cafés, salons & offices</p>
       <h1 class="display-xl" data-split>More reviews. Faster payments.</h1>
       <p class="body-l">Branded QR and NFC counter stands, desk nameplates, table numbers and logo signs. Printed in Toronto with your logo. We bring you a free sample first.</p>
+      <p class="body-s">Pair your QR stand with NFC Tap Keychains so customers can tap to follow you on their phone.</p>
       <div class="row gap-16 wrap"><a href="#sample" class="btn btn--primary">Get a free sample</a><a href="#pricing" class="btn btn--outline">See bulk pricing</a></div>
     </div>
     <Photo caption="QR stand on salon counter, logo + Google review" src="/renders/business-qr-salon.webp" alt="QR review stand on a salon reception counter" style="aspect-ratio:1" eager />
@@ -48,6 +50,18 @@ const steps = [
             <div class="card__body"><span class="badge badge--custom">Custom</span><h3 class="card__title">{x.title}</h3><p class="body-s">{x.text}</p><div class="card__row"><span class="card__price">{x.price}</span></div></div>
           </a>
         ))}
+        <article class="card keychain-card">
+          <Photo caption={keychains.name} />
+          <div class="card__body">
+            <span class="badge badge--custom">Custom</span>
+            <h3 class="card__title">{keychains.name}</h3>
+            <p class="body-s">Custom 3D-printed PETG keychains with your logo and colours. Customers tap with an NFC-enabled iPhone or Android phone to open your Instagram, website, booking page or review link. No app, scanning or typing.</p>
+            <p class="body-s">The chip is sealed inside the water-resistant print. There’s nothing to charge or replace, and you can change the link later without reprinting.</p>
+            <p class="body-s">Bulk orders welcome for cafés, salons, gyms, realtors, shops and trades. Proof within 24 hours. Printing takes 5–7 business days after approval, and rush is available.</p>
+            <div class="card__row"><span class="card__price">{keychains.price}</span></div>
+            <a href="/custom?type=Something%20else" class="btn btn--outline">Get a quote</a>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -68,7 +82,10 @@ const steps = [
       </div>
       <table class="bulk">
         <thead><tr><th class="mono-s">Item</th><th class="mono-s">1–2</th><th class="mono-s">3–9</th><th class="mono-s">10+</th></tr></thead>
-        <tbody>{rows.map((r) => <tr>{r.map((c, i) => (i === 0 ? <th scope="row" class="label-l">{c}</th> : <td class="mono-m">{c}</td>))}</tr>)}</tbody>
+        <tbody>
+          {rows.map((r) => <tr>{r.map((c, i) => (i === 0 ? <th scope="row" class="label-l">{c}</th> : <td class="mono-m">{c}</td>))}</tr>)}
+          <tr><th scope="row" class="label-l">{keychains.name}</th><td colspan="3" class="mono-m">{keychains.price}</td></tr>
+        </tbody>
       </table>
     </div>
   </section>
@@ -87,7 +104,7 @@ const steps = [
           <div class="field"><label for="b-phone">Phone</label><input id="b-phone" class="input" type="tel" name="phone" autocomplete="tel" /></div></div>
         <div class="field"><label for="b-link">Where should the QR go?</label><input id="b-link" class="input" name="link" placeholder="Google review, booking or menu link" /></div>
         <fieldset class="field" style="border:0"><span class="field__label">What are you interested in?</span>
-          <div class="row gap-8 wrap">{['QR stand', 'NFC stand', 'Nameplates', 'Table numbers', 'Logo sign', 'Keychains'].map((x, i) => <label class="chip"><input type="checkbox" name="interest" value={x} checked={i < 1} />{x}</label>)}</div>
+          <div class="row gap-8 wrap">{['QR stand', 'NFC stand', 'Nameplates', 'Table numbers', 'Logo sign', 'Keychains', keychains.name].map((x, i) => <label class="chip"><input type="checkbox" name="interest" value={x} checked={i < 1} />{x}</label>)}</div>
         </fieldset>
         <div class="field"><label for="b-logo">Logo (SVG, PNG or PDF)</label><input id="b-logo" class="input" type="file" name="files" accept=".svg,.png,.pdf,image/*" /></div>
         <div class="field"><label for="b-addr">Address for drop-off (Toronto & GTA)</label><input id="b-addr" class="input" name="address" autocomplete="street-address" /></div>
@@ -131,5 +148,10 @@ const steps = [
     .pricing, .sample { grid-template-columns: 1fr; gap: 40px; }
     .hero { padding-block: 32px 56px; }
   }
-  @media (max-width: 767px) { .two { grid-template-columns: 1fr; } .sample__form { padding: 24px; } .bulk th, .bulk td { padding-left: 8px; } }
+  @media (max-width: 767px) {
+    .keychain-card { grid-column: 1 / -1; }
+    .two { grid-template-columns: 1fr; }
+    .sample__form { padding: 24px; }
+    .bulk th, .bulk td { padding-left: 8px; }
+  }
 </style>
