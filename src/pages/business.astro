@@ -5,7 +5,13 @@ import Photo from '../components/Photo.astro';
 import { products } from '../lib/products';
 
 const forBiz = ['qr-review-stand', 'desk-nameplate'].map((s) => products.find((p) => p.slug === s)!);
-const keychains = { name: 'NFC Tap Keychains', price: 'Bulk pricing — contact for a quote' };
+const keychains = {
+  name: 'NFC Tap Keychains',
+  price: 'Bulk pricing — contact for a quote',
+  quote: '/custom?type=Something%20else',
+  image: '/renders/nfc-tap-keychains.webp',
+  alt: 'Orange, charcoal and cream keychains with a raised sample logo and steel rings',
+};
 const extras = [
   { title: 'NFC Tap Stand', text: 'Customers tap their phone. No camera needed.', price: '$40' },
   { title: 'Table Numbers', text: 'Your colours and logo. Sets of 10+.', price: '$8 each' },
@@ -33,7 +39,7 @@ const steps = [
       <p class="mono-m kicker">For cafés, salons & offices</p>
       <h1 class="display-xl" data-split>More reviews. Faster payments.</h1>
       <p class="body-l">Branded QR and NFC counter stands, desk nameplates, table numbers and logo signs. Printed in Toronto with your logo. We bring you a free sample first.</p>
-      <p class="body-s">Pair your QR stand with NFC Tap Keychains so customers can tap to follow you on their phone.</p>
+      <p class="body-s">Pair your QR stand with <a class="keychain-link" href="#nfc-keychains">NFC Tap Keychains</a> so customers can tap to follow you on their phone.</p>
       <div class="row gap-16 wrap"><a href="#sample" class="btn btn--primary">Get a free sample</a><a href="#pricing" class="btn btn--outline">See bulk pricing</a></div>
     </div>
     <Photo caption="QR stand on salon counter, logo + Google review" src="/renders/business-qr-salon.webp" alt="QR review stand on a salon reception counter" style="aspect-ratio:1" eager />
@@ -51,17 +57,46 @@ const steps = [
           </a>
         ))}
         <article class="card keychain-card">
-          <Photo caption={keychains.name} />
+          <Photo caption={keychains.name} src={keychains.image} alt={keychains.alt} />
           <div class="card__body">
             <span class="badge badge--custom">Custom</span>
             <h3 class="card__title">{keychains.name}</h3>
-            <p class="body-s">Custom 3D-printed PETG keychains with your logo and colours. Customers tap with an NFC-enabled iPhone or Android phone to open your Instagram, website, booking page or review link. No app, scanning or typing.</p>
-            <p class="body-s">The chip is sealed inside the water-resistant print. There’s nothing to charge or replace, and you can change the link later without reprinting.</p>
-            <p class="body-s">Bulk orders welcome for cafés, salons, gyms, realtors, shops and trades. Proof within 24 hours. Printing takes 5–7 business days after approval, and rush is available.</p>
+            <p class="body-s">Branded PETG keychains that open your link with a tap. <a class="keychain-link" href="#nfc-keychains">See product details</a>.</p>
             <div class="card__row"><span class="card__price">{keychains.price}</span></div>
-            <a href="/custom?type=Something%20else" class="btn btn--outline">Get a quote</a>
+            <a href={keychains.quote} class="btn btn--outline">Get a quote</a>
           </div>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section keychains" id="nfc-keychains" aria-labelledby="nfc-keychains-title">
+    <div class="container grid-2">
+      <div class="stack gap-24">
+        <h2 class="display-l" id="nfc-keychains-title">{keychains.name}</h2>
+        <p class="body-l">Give customers a keychain they can tap to follow you, book again, or leave a review. We 3D print each batch in durable PETG with your logo and colours.</p>
+        <dl class="keychains__details stack gap-16">
+          <div><dt class="label-l">Sealed NFC chip</dt><dd class="body-s">Water-resistant, with nothing to charge or replace.</dd></div>
+          <div><dt class="label-l">A link you can update</dt><dd class="body-s">Send customers to your Instagram, website, booking page or reviews. Change the link later without reprinting.</dd></div>
+          <div><dt class="label-l">Lead time</dt><dd class="body-s">Proof within 24 hours. Printing takes 5–7 business days after approval. Rush is available.</dd></div>
+        </dl>
+        <div class="stack gap-8">
+          <p class="label-l">{keychains.price}</p>
+          <p class="body-s">Send your logo, the link you want to share and how many keychains you need.</p>
+          <div><a href={keychains.quote} class="btn btn--primary">Get a quote</a></div>
+        </div>
+      </div>
+      <Photo caption={keychains.name} src={keychains.image} alt={keychains.alt} class="keychains__photo" />
+    </div>
+  </section>
+
+  <section class="section section--surface" aria-labelledby="nfc-demo-title">
+    <div class="container grid-2">
+      <Photo caption="Tapping an NFC keychain to a phone" src="/renders/nfc-keychain-in-use.webp" alt="Someone holds an orange NFC keychain to the back of a smartphone at a café counter" class="keychains__photo" />
+      <div class="stack gap-24">
+        <h2 class="display-m" id="nfc-demo-title">How the tap works</h2>
+        <p class="body-l">Hold the keychain near an NFC-enabled iPhone or Android phone, then tap the link prompt. No app, scanning or typing.</p>
+        <p class="body-m">Give them out at a café or shop to share your Instagram, send salon or gym clients to your booking page, or include them in a real estate handover or a trades follow-up for easy access to your reviews.</p>
       </div>
     </div>
   </section>
@@ -135,6 +170,11 @@ const steps = [
 
 <style>
   .hero { padding-block: 72px 96px; }
+  .keychain-link { text-decoration: underline; text-underline-offset: 0.2em; }
+  .keychains { scroll-margin-top: 80px; }
+  .keychains__details { margin: 0; }
+  .keychains__details dd { margin: 4px 0 0; }
+  .keychains__photo { aspect-ratio: 3 / 2; }
   .step { display: flex; flex-direction: column; gap: 12px; padding: 28px; border-radius: 18px; background: var(--surface); }
   .pricing { display: grid; grid-template-columns: 420px 1fr; gap: 80px; }
   .bulk { width: 100%; border-collapse: collapse; }
@@ -150,6 +190,7 @@ const steps = [
   }
   @media (max-width: 767px) {
     .keychain-card { grid-column: 1 / -1; }
+    .keychain-card :global(.photo) { aspect-ratio: 3 / 2; }
     .two { grid-template-columns: 1fr; }
     .sample__form { padding: 24px; }
     .bulk th, .bulk td { padding-left: 8px; }
