@@ -1,5 +1,5 @@
 ---
-import { products, money } from '../lib/products';
+import { allProducts as products, money, canOrder } from '../lib/products';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 <BaseLayout title="Studio admin" noindex>
@@ -12,7 +12,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <p id="message" role="status"></p><div id="records" class="stack gap-16"></div><button id="more" class="btn" hidden>Load more</button>
   <details><summary>Product catalogue ({products.length})</summary>
     <label>Find a product <input class="input" id="catalogue-search" type="search" /></label>
-    <ul>{products.map(p => <li data-catalogue-row><a href={'/products/' + p.slug}>{p.name}</a> · {money(p.price)} · {p.category} · {p.productionReady ? 'Approved' : 'Sample testing'}</li>)}</ul>
+    <ul>{products.map(p => <li data-catalogue-row>{p.listed ? <a href={'/products/' + p.slug}>{p.name}</a> : p.name} · {money(p.price)} · {p.category} · {!p.listed ? 'Parked' : canOrder(p) ? 'On sale' : 'Quote only'}</li>)}</ul>
   </details>
   <h2 class="display-s">Monthly costs</h2>
   <p>Enter actual spend, postage paid and refunds for this month. Add missing Stripe fees below. Tax collected is excluded from profit. Review refunds and later fee changes against Stripe each month.</p>

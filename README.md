@@ -63,13 +63,13 @@ Uploads and quote requests are stored in a local R2 simulation while developing.
 - **Uploads + requests:** R2 bucket `layerline-uploads`.
 - **Request emails:** Email Routing is on for layerline.ca. `hello@layerline.ca` forwards to cameron@ashbi.ca, and
   every `/api/quote` request is emailed to `NOTIFY_TO` from `requests@layerline.ca`.
-- **Stripe:** The owner can save live credentials in [studio payment settings](https://layerline.ca/api/admin/payment-settings). Existing Worker secrets are the fallback. Test credentials belong in development or test environments.
+- **Stripe:** Paste the live secret key in [studio payment settings](https://layerline.ca/api/admin/payment-settings). Saving it creates the paid-order webhook in Stripe and turns on payments once Stripe Tax is on. Existing Worker secrets are the fallback. Test credentials belong in development or test environments.
 - **Photos:** `public/renders/` holds AI preview images. They show a small "Preview image"
   tag. Replace them with real photos in `public/products/<slug>/` and update `images` in `products.json`.
 
 ### Launch status
 
-The shop lists 19 made-to-order products. Checkout accepts a sample-approved product or a made-to-order product explicitly enabled for sale. Live payments also require the studio’s live credentials, webhook configuration and tax readiness. The latest verification and remaining work are recorded in the [studio plan](docs/studio-expansion.md).
+The shop lists 7 products plus custom prints; 12 more are parked. See [first 8 products](docs/launch/first-8.md). Checkout accepts a listed product that is sample-approved or explicitly enabled for made-to-order sale. The rest are quote only. Live payments also require the studio’s live credentials, webhook configuration and tax readiness. The latest verification and remaining work are recorded in the [studio plan](docs/studio-expansion.md).
 
 - `docs/launch/cameron-checklist.md`: exact physical/account decisions.
 - `docs/launch/`: pricing/sample/outreach CSVs, eight Etsy drafts, social plan, shipping plan, quote/proof/review emails, SEO steps and market/promo brief. Draft communications require Cameron's approval.

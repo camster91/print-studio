@@ -8,19 +8,17 @@ import { faq } from '../data/faq';
 import reviewsData from '../data/reviews.json';
 
 
-const featured = ['led-name-sign', 'lithophane-photo-box', 'qr-review-stand', 'battery-mounts'].map((s) => products.find((p) => p.slug === s)!);
+const featured = ['qr-review-stand', 'desk-nameplate', 'wall-name-sign', 'lithophane-photo-box'].map((s) => products.find((p) => p.slug === s)!);
 const heroSlides = [
   ['led-name-sign', '/renders/home-led-studio.webp', 'Glowing LED name sign above a dark desk'],
   ['lithophane-photo-box', '/renders/lithophane-photo-box.webp', 'Lithophane photo box glowing on a shelf'],
   ['qr-review-stand', '/renders/qr-review-stand.webp', 'QR review stand on a café counter'],
-  ['moon-lamp-10cm', '/renders/moon-lamp-10cm.webp', 'Moon lamp glowing on a bedside table'],
   ['battery-mounts', '/renders/m18-battery-mount-5-pack.webp', 'Battery mounts on a garage wall'],
 ].map(([slug, src, alt]) => ({ p: products.find((x) => x.slug === slug)!, src, alt }));
 const reviews = reviewsData.reviews as { quote: string; name: string; product: string; stars: number }[];
 const ledNameSign = products.find((p) => p.slug === 'led-name-sign')!;
 const ledSigns = [
   { product: ledNameSign, title: 'Streamer name', cap: 'NAME SIGN, LIT, DARK DESK', glow: 'cyan', src: '/renders/led-name-sign.webp' },
-  { product: products.find((p) => p.slug === 'on-air-light-box')!, title: 'Podcast ON AIR', cap: 'ON AIR BOX, LIT', glow: 'magenta', src: '/renders/on-air-light-box.webp' },
   { product: ledNameSign, title: 'Room sign', cap: 'NAME SIGN ABOVE DESK, LIT', glow: 'accent', src: '/renders/home-led-studio.webp' },
 ];
 const steps = [
@@ -33,14 +31,14 @@ const buildTypes = ['Personalised sign', 'QR / business stand', 'Lithophane', 'R
 const marquee = ['Printed in Toronto', 'Local pickup', '5–7 day turnaround', 'Proof before we print', 'Made to order'];
 ---
 
-<BaseLayout title="Custom 3D Printing in Toronto" description="Personalised 3D prints made in Toronto: lithophane photo lamps, LED name signs, QR review stands, garage mounts and custom builds.">
+<BaseLayout title="Custom 3D Printing in Toronto" description="Personalised 3D prints made in Toronto: lithophane photo lamps, LED name signs, QR review stands, NFC Tap Keychains, garage mounts and custom builds.">
   <!-- HERO -->
   <section class="hero">
     <div class="container hero__grid">
       <div class="stack gap-24">
         <p class="mono-m kicker">Toronto 3D print studio · Local pickup · Ships across Canada</p>
         <h1 class="display-xl" data-split data-accent="you">Printed for you. Layer by layer.</h1>
-        <p class="body-l hero__lead">Personalised signs, photo lithophanes, QR stands for your shop and tough garage mounts. Or send us your idea and we'll design and print it.</p>
+        <p class="body-l hero__lead">Personalised signs, photo lithophanes, QR stands and NFC Tap Keychains for your shop, and tough garage mounts. Or send us your idea and we'll design and print it.</p>
         <div class="row gap-16 wrap">
           <a href="/custom" class="btn btn--primary">Start a custom build</a>
           <a href="/shop" class="btn btn--outline">Shop prints</a>
@@ -91,7 +89,7 @@ const marquee = ['Printed in Toronto', 'Local pickup', '5–7 day turnaround', '
     <div class="container">
       <div class="section-head">
         <div class="stack gap-16"><p class="mono-m kicker">01 / Shop</p><h2 class="display-l" data-reveal>Pick your print</h2></div>
-        <p class="body-m" data-reveal>Ready to ship, personalised, or fully custom. Every made-to-order piece gets a proof before we print.</p>
+        <p class="body-m" data-reveal>Personalised or fully custom. Every made-to-order piece gets a proof before we print.</p>
       </div>
       <div class="swiper cards-swiper" data-swiper="cards">
         <div class="swiper-wrapper grid-4 cards-grid">
@@ -163,6 +161,7 @@ const marquee = ['Printed in Toronto', 'Local pickup', '5–7 day turnaround', '
         <p class="mono-m kicker">05 / For businesses</p>
         <h2 class="display-l" data-reveal>More reviews. Faster payments.</h2>
         <p class="body-l">Counter stands with your logo and a QR code for Google reviews, payments, Wi-Fi or your menu. Add NFC so customers just tap. Toronto shops get a free sample first.</p>
+        <p class="body-s">Pair your QR stand with <a href="/business/#nfc-keychains" class="keychain-link">NFC Tap Keychains</a> so customers can tap to follow you on their phone.</p>
         <table class="price-table">
           <tbody>
             <tr><td>1 QR stand</td><td>$25</td></tr>
@@ -236,6 +235,7 @@ const marquee = ['Printed in Toronto', 'Local pickup', '5–7 day turnaround', '
 </script>
 
 <style>
+  .keychain-link { text-decoration: underline; text-underline-offset: 0.2em; }
   .hero { padding-block: 72px 96px; }
   .hero__grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 64px; align-items: center; }
   .hero__grid > * { min-width: 0; }

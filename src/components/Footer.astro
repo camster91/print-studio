@@ -1,5 +1,6 @@
 ---
 import { site } from '../config/site';
+import { hasStock } from '../lib/products';
 const year = new Date().getFullYear();
 ---
 
@@ -13,7 +14,7 @@ const year = new Date().getFullYear();
       <nav class="footer__cols" aria-label="Footer">
         <div class="stack gap-12">
           <p class="mono-s kicker">Shop</p>
-          <a href="/shop?type=in-stock">Ready to ship</a>
+          {hasStock && <a href="/shop?type=in-stock">Ready to ship</a>}
           <a href="/shop?type=made-to-order">Personalise it</a>
           <a href="/shop?category=gifts">Gifts</a>
           <a href="/shop?category=garage">Garage</a>

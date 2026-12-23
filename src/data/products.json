@@ -93,7 +93,8 @@
         }
       },
       "productionReady": false,
-      "acceptMadeToOrder": true
+      "acceptMadeToOrder": false,
+      "listed": true
     },
     {
       "slug": "tool-holders",
@@ -184,7 +185,8 @@
         }
       },
       "productionReady": false,
-      "acceptMadeToOrder": true
+      "acceptMadeToOrder": false,
+      "listed": false
     },
     {
       "slug": "skadis-hook-8-pack",
@@ -256,7 +258,8 @@
           ]
         }
       },
-      "acceptMadeToOrder": true
+      "acceptMadeToOrder": false,
+      "listed": false
     },
     {
       "slug": "under-desk-headphone-hook",
@@ -317,7 +320,8 @@
           ]
         }
       },
-      "acceptMadeToOrder": true
+      "acceptMadeToOrder": false,
+      "listed": false
     },
     {
       "slug": "controller-wall-mount-4-pack",
@@ -391,7 +395,8 @@
           ]
         }
       },
-      "acceptMadeToOrder": true
+      "acceptMadeToOrder": false,
+      "listed": false
     },
     {
       "slug": "stream-deck-stand",
@@ -458,7 +463,8 @@
           ]
         }
       },
-      "acceptMadeToOrder": true
+      "acceptMadeToOrder": false,
+      "listed": false
     },
     {
       "slug": "on-air-light-box",
@@ -520,7 +526,8 @@
           ]
         }
       },
-      "acceptMadeToOrder": true
+      "acceptMadeToOrder": false,
+      "listed": false
     },
     {
       "slug": "moon-lamp-10cm",
@@ -584,7 +591,8 @@
           ]
         }
       },
-      "acceptMadeToOrder": true
+      "acceptMadeToOrder": false,
+      "listed": false
     },
     {
       "slug": "lithophane-photo-box",
@@ -656,7 +664,8 @@
           ]
         }
       },
-      "acceptMadeToOrder": true
+      "acceptMadeToOrder": false,
+      "listed": true
     },
     {
       "slug": "pet-memorial-light",
@@ -713,7 +722,8 @@
           ]
         }
       },
-      "acceptMadeToOrder": true
+      "acceptMadeToOrder": false,
+      "listed": true
     },
     {
       "slug": "led-name-sign",
@@ -786,7 +796,8 @@
           ]
         }
       },
-      "acceptMadeToOrder": true
+      "acceptMadeToOrder": false,
+      "listed": true
     },
     {
       "slug": "personalised-headphone-stand",
@@ -839,7 +850,8 @@
           ]
         }
       },
-      "acceptMadeToOrder": true
+      "acceptMadeToOrder": false,
+      "listed": false
     },
     {
       "slug": "desk-nameplate",
@@ -903,7 +915,8 @@
           ]
         }
       },
-      "acceptMadeToOrder": true
+      "acceptMadeToOrder": true,
+      "listed": true
     },
     {
       "slug": "wall-name-sign",
@@ -965,7 +978,8 @@
           ]
         }
       },
-      "acceptMadeToOrder": true
+      "acceptMadeToOrder": true,
+      "listed": true
     },
     {
       "slug": "qr-review-stand",
@@ -1035,7 +1049,8 @@
           ]
         }
       },
-      "acceptMadeToOrder": true
+      "acceptMadeToOrder": true,
+      "listed": true
     },
     {
       "slug": "cottage-lake-topo-map",
@@ -1096,7 +1111,8 @@
           ]
         }
       },
-      "acceptMadeToOrder": true
+      "acceptMadeToOrder": false,
+      "listed": false
     },
     {
       "slug": "gridfinity-drawer-kit",
@@ -1150,7 +1166,8 @@
           ]
         }
       },
-      "acceptMadeToOrder": true
+      "acceptMadeToOrder": false,
+      "listed": false
     },
     {
       "slug": "fold-vase",
@@ -1194,7 +1211,8 @@
       "images": [
         "/renders/variants/vase-hero-1.jpg"
       ],
-      "acceptMadeToOrder": true
+      "acceptMadeToOrder": false,
+      "listed": false
     },
     {
       "slug": "tide-centerpiece",
@@ -1235,7 +1253,8 @@
       "images": [
         "/renders/variants/tide-centerpiece-1.jpg"
       ],
-      "acceptMadeToOrder": true
+      "acceptMadeToOrder": false,
+      "listed": false
     }
   ],
   "phase2": [
