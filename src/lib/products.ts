@@ -1,5 +1,6 @@
 import data from '../data/products.json';
 import { site } from '../config/site';
+import { canOrder } from './orderable';
 
 export type ProductType = 'in-stock' | 'made-to-order';
 export type SizeOption = { label: string; price: number; images?: string[] };
@@ -11,6 +12,8 @@ export { valueLabel, valuePrice, valueAdd, defaultValue } from './pricing';
 import { valuePrice } from './pricing';
 export type Product = {
   slug: string;
+  /** Shown in the shop. Unlisted products can still be quoted through /custom. */
+  listed?: boolean;
   productionReady?: boolean;
   acceptMadeToOrder?: boolean;
   name: string;
@@ -46,7 +49,12 @@ export type Product = {
   };
 };
 
-export const products = data.products as Product[];
+/** Every product we have written up, including the ones parked for later. */
+export const allProducts = data.products as Product[];
+/** What the shop shows right now, with the ones you can buy first. */
+export const products = allProducts.filter((p) => p.listed).sort((a, b) => Number(canOrder(b)) - Number(canOrder(a)));
+export { canOrder };
+export const hasStock = products.some((p) => p.type === 'in-stock');
 
 export const categories: Record<string, string> = {
   gifts: 'Gifts',
@@ -75,7 +83,7 @@ export const typeLabel: Record<ProductType, string> = {
 export const blurbs: Record<string, string> = {
   'fold-vase': 'Prototype sculptural vase with an offset neck and a deep fold. Designed for a removable glass insert.',
   'tide-centerpiece': 'Prototype oval decorative bowl with a rising rim, designed for a console or coffee table.',
-  'battery-mounts': 'Click-in wall mounts for your tool batteries. Pick your brand. Screws included.',
+  'battery-mounts': 'Wall mounts for your tool batteries. Pick your brand. Screws included.',
   'tool-holders': 'Hang drills, drivers and saws by the battery slot. Pick your brand.',
   'skadis-hook-8-pack': 'Snap-in hooks for IKEA Skadis pegboards.',
   'under-desk-headphone-hook': 'Screws under any desk. Headphones off the desk.',
@@ -112,7 +120,7 @@ export function specLabel(p: Product) {
   return bits.join(' · ');
 }
 
-export const bySlug = (slug: string) => products.find((p) => p.slug === slug);
+export const bySlug = (slug: string) => allProducts.find((p) => p.slug === slug);
 
 export const filamentColours: Record<string, string> = {
   'Deep Taupe': '#766457',

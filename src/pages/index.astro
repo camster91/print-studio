@@ -8,19 +8,17 @@ import { faq } from '../data/faq';
 import reviewsData from '../data/reviews.json';
 
 
-const featured = ['led-name-sign', 'lithophane-photo-box', 'qr-review-stand', 'battery-mounts'].map((s) => products.find((p) => p.slug === s)!);
+const featured = ['qr-review-stand', 'desk-nameplate', 'wall-name-sign', 'lithophane-photo-box'].map((s) => products.find((p) => p.slug === s)!);
 const heroSlides = [
   ['led-name-sign', '/renders/home-led-studio.webp', 'Glowing LED name sign above a dark desk'],
   ['lithophane-photo-box', '/renders/lithophane-photo-box.webp', 'Lithophane photo box glowing on a shelf'],
   ['qr-review-stand', '/renders/qr-review-stand.webp', 'QR review stand on a café counter'],
-  ['moon-lamp-10cm', '/renders/moon-lamp-10cm.webp', 'Moon lamp glowing on a bedside table'],
   ['battery-mounts', '/renders/m18-battery-mount-5-pack.webp', 'Battery mounts on a garage wall'],
 ].map(([slug, src, alt]) => ({ p: products.find((x) => x.slug === slug)!, src, alt }));
 const reviews = reviewsData.reviews as { quote: string; name: string; product: string; stars: number }[];
 const ledNameSign = products.find((p) => p.slug === 'led-name-sign')!;
 const ledSigns = [
   { product: ledNameSign, title: 'Streamer name', cap: 'NAME SIGN, LIT, DARK DESK', glow: 'cyan', src: '/renders/led-name-sign.webp' },
-  { product: products.find((p) => p.slug === 'on-air-light-box')!, title: 'Podcast ON AIR', cap: 'ON AIR BOX, LIT', glow: 'magenta', src: '/renders/on-air-light-box.webp' },
   { product: ledNameSign, title: 'Room sign', cap: 'NAME SIGN ABOVE DESK, LIT', glow: 'accent', src: '/renders/home-led-studio.webp' },
 ];
 const steps = [
@@ -91,7 +89,7 @@ const marquee = ['Printed in Toronto', 'Local pickup', '5–7 day turnaround', '
     <div class="container">
       <div class="section-head">
         <div class="stack gap-16"><p class="mono-m kicker">01 / Shop</p><h2 class="display-l" data-reveal>Pick your print</h2></div>
-        <p class="body-m" data-reveal>Ready to ship, personalised, or fully custom. Every made-to-order piece gets a proof before we print.</p>
+        <p class="body-m" data-reveal>Personalised or fully custom. Every made-to-order piece gets a proof before we print.</p>
       </div>
       <div class="swiper cards-swiper" data-swiper="cards">
         <div class="swiper-wrapper grid-4 cards-grid">

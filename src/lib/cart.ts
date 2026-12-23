@@ -1,6 +1,6 @@
 import { site } from '../config/site';
 import {track,campaign} from './analytics';
-import {products} from './products';
+import {allProducts as products} from './products';
 import {cartDisplayPrice} from './cart-pricing';
 
 export type CartItem = {

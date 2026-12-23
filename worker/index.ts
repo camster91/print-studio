@@ -15,6 +15,7 @@ import data from '../src/data/products.json';
 import { stripeWebhook, orderStatus } from './stripe';
 import { adminApi, authoriseAdmin } from './admin';
 import { priceLine, subtotal, type PricedLine } from '../src/lib/pricing';
+import { canOrder } from '../src/lib/orderable';
 import type { Product } from '../src/lib/products';
 
 interface SendEmail { send(message: unknown): Promise<void> }
@@ -148,7 +149,8 @@ async function checkout(req: Request, env: Env, url: URL) {
     const settings = await response.json() as { status?: string; livemode?: boolean };
     if (!response.ok || !settings.livemode || settings.status !== 'active') return json({ error: 'Live checkout is awaiting the studio’s Stripe tax setup.' }, 503);
   }
-  if (live && lines.some(l => !l.product.productionReady && !(l.product.type === 'made-to-order' && l.product.acceptMadeToOrder))) return json({ error: 'This product is still in sample testing. Please request a quote.' }, 409);
+  const closed = lines.find((l) => !canOrder(l.product));
+  if (closed) return json({ error: `${closed.product.name} isn’t on sale yet. Please remove it from your bag and ask for a quote.` }, 409);
   const attribution = Object.fromEntries(Object.entries(body.attribution ?? {}).filter(([k]) => /^(utm_\w+|fbclid|gclid|ttclid)$/.test(k)));
   const params = buildCheckoutParams(lines, url.origin, env, attribution);
   const id = `LL-${crypto.randomUUID()}`;

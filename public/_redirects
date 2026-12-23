@@ -2,8 +2,34 @@
 /products/m18-battery-mount-5-pack /products/battery-mounts/ 301
 /products/dewalt-20v-battery-mount-6-pack/ /products/battery-mounts/ 301
 /products/dewalt-20v-battery-mount-6-pack /products/battery-mounts/ 301
-/products/ryobi-tool-holder-5-pack/ /products/tool-holders/ 301
-/products/ryobi-tool-holder-5-pack /products/tool-holders/ 301
+/products/ryobi-tool-holder-5-pack/ /custom/?product=tool-holders 302
+/products/ryobi-tool-holder-5-pack /custom/?product=tool-holders 302
 
 /products/nursery-wall-name-sign /products/wall-name-sign/ 301
 /products/nursery-wall-name-sign/ /products/wall-name-sign/ 301
+
+# Parked products: send visitors to a quote request with the design filled in.
+/products/tool-holders /custom/?product=tool-holders 302
+/products/tool-holders/ /custom/?product=tool-holders 302
+/products/skadis-hook-8-pack /custom/?product=skadis-hook-8-pack 302
+/products/skadis-hook-8-pack/ /custom/?product=skadis-hook-8-pack 302
+/products/under-desk-headphone-hook /custom/?product=under-desk-headphone-hook 302
+/products/under-desk-headphone-hook/ /custom/?product=under-desk-headphone-hook 302
+/products/controller-wall-mount-4-pack /custom/?product=controller-wall-mount-4-pack 302
+/products/controller-wall-mount-4-pack/ /custom/?product=controller-wall-mount-4-pack 302
+/products/stream-deck-stand /custom/?product=stream-deck-stand 302
+/products/stream-deck-stand/ /custom/?product=stream-deck-stand 302
+/products/on-air-light-box /custom/?product=on-air-light-box 302
+/products/on-air-light-box/ /custom/?product=on-air-light-box 302
+/products/moon-lamp-10cm /custom/?product=moon-lamp-10cm 302
+/products/moon-lamp-10cm/ /custom/?product=moon-lamp-10cm 302
+/products/personalised-headphone-stand /custom/?product=personalised-headphone-stand 302
+/products/personalised-headphone-stand/ /custom/?product=personalised-headphone-stand 302
+/products/cottage-lake-topo-map /custom/?product=cottage-lake-topo-map 302
+/products/cottage-lake-topo-map/ /custom/?product=cottage-lake-topo-map 302
+/products/gridfinity-drawer-kit /custom/?product=gridfinity-drawer-kit 302
+/products/gridfinity-drawer-kit/ /custom/?product=gridfinity-drawer-kit 302
+/products/fold-vase /custom/?product=fold-vase 302
+/products/fold-vase/ /custom/?product=fold-vase 302
+/products/tide-centerpiece /custom/?product=tide-centerpiece 302
+/products/tide-centerpiece/ /custom/?product=tide-centerpiece 302

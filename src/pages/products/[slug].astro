@@ -2,7 +2,8 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Photo from '../../components/Photo.astro';
 import ProductCard from '../../components/ProductCard.astro';
-import { products, type Product, typeLabel, audience, blurbs, money, filamentColours, valueLabel, valuePrice, valueAdd, defaultValue } from '../../lib/products';
+import { products, type Product, typeLabel, audience, blurbs, money, filamentColours, valueLabel, valuePrice, valueAdd, defaultValue, canOrder } from '../../lib/products';
+import { productCopy } from '../../data/product-copy';
 import { unitPrice } from '../../lib/pricing';
 import { productImages } from '../../lib/images';
 import { site } from '../../config/site';
@@ -13,6 +14,9 @@ export function getStaticPaths() {
 
 const { product: p } = Astro.props as { product: Product };
 const mto = p.type === 'made-to-order';
+const onSale = canOrder(p);
+const copy = productCopy[p.slug];
+const quoteHref = `/custom/?product=${p.slug}`;
 const colours = p.options.frameColour ?? p.options.colour ?? [];
 const colourKey = p.options.frameColour ? 'Frame colour' : 'Colour';
 const startSize = p.options.size?.find((s) => s.price === p.price) ?? p.options.size?.[0];
@@ -23,8 +27,9 @@ const fields = p.options.fields ?? [];
 const galleryImages = productImages(p);
 const shots = galleryImages.map((_, i) => i === 0 ? p.name : `${p.name}, view ${i + 1}`);
 const related = products.filter((x) => x.slug !== p.slug && (x.category === p.category || x.type === p.type)).slice(0, 4);
-const photoCount = p.options.photos ?? 0;
-const needsLogo = p.options.logo;
+// Files are only taken with an order. Quote requests upload theirs on /custom.
+const photoCount = onSale ? p.options.photos ?? 0 : 0;
+const needsLogo = onSale && p.options.logo;
 const details = [
   { q: 'Details', a: `${p.material}${p.colours > 1 ? `, ${p.colours} colours` : ''}. About ${p.printHours} hours of printing per piece.${p.fits ? ` Fits ${p.fits}.` : ''}${p.fits || choices.some((c) => c.name === 'Brand' || c.name === 'Device' || c.name === 'Controller') ? ' Brand names only describe what it fits. Not affiliated with or endorsed by any brand.' : ''}${p.led ? ' USB lighting must use a cUL/CSA/cETL-approved module and matching power supply. Module details are confirmed before production.' : ''}${p.credit ? ` ${p.credit}.` : ''}` },
   { q: 'Timing', a: mto ? `Made to order. We email a proof within 24 hours and print in 5–7 business days after you approve.` : 'In stock. Ships in 1–2 business days, or pick up in Toronto.' },
@@ -35,7 +40,7 @@ const details = [
 ---
 
 <BaseLayout title={p.name} description={`${blurbs[p.slug]} ${typeLabel[p.type]} from ${money(startPrice)} CAD. Made in Toronto.`}>
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify({ '@context':'https://schema.org', '@type':'Product', name:p.name, description:blurbs[p.slug], image:galleryImages.map(src => new URL(src,'https://layerline.ca').href), sku:p.slug, brand:{'@type':'Brand',name:'Layerline Studio'}, offers:{'@type':'Offer',url:`https://layerline.ca/products/${p.slug}/`,priceCurrency:'CAD',price:startPrice,seller:{'@type':'Organization',name:'Layerline Studio'},itemCondition:'https://schema.org/NewCondition'} }).replaceAll('<','\u003c')} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify({ '@context':'https://schema.org', '@type':'Product', name:p.name, description:blurbs[p.slug], image:galleryImages.map(src => new URL(src,'https://layerline.ca').href), sku:p.slug, brand:{'@type':'Brand',name:'Layerline Studio'}, ...(onSale ? { offers:{'@type':'Offer',url:`https://layerline.ca/products/${p.slug}/`,priceCurrency:'CAD',price:startPrice,seller:{'@type':'Organization',name:'Layerline Studio'},itemCondition:'https://schema.org/NewCondition'} } : {}) }).replaceAll('<','\u003c')} />
   <div class="container crumbs mono-s"><a href="/shop">Shop</a> / <a href={`/shop?category=${p.category}`}>{audience[p.category].replace('For ', '')}</a> / {p.name}</div>
 
   <section class="container pdp">
@@ -51,13 +56,15 @@ const details = [
       </div>
     </div>
 
-    <form class="buy" data-buy data-slug={p.slug} data-name={p.name} data-type={p.type} data-base={p.price}
+    <form class="buy" data-buy data-slug={p.slug} data-quote={onSale ? undefined : quoteHref} data-name={p.name} data-type={p.type} data-base={p.price}
       data-sizes={JSON.stringify(p.options.size ?? [])} data-addons={JSON.stringify(p.addOns ?? [])} data-bulk={JSON.stringify(p.bulk ?? [])} data-setup={p.setupFee ?? 0} data-choices={JSON.stringify(choices)}>
       <div class="row gap-12 wrap"><span class={`badge badge--${p.type}`}>{typeLabel[p.type]}</span><span class="mono-s kicker">{audience[p.category]}</span></div>
       <h1 class="display-l">{p.name}</h1>
-      {!p.productionReady && !p.acceptMadeToOrder && <p class="note body-s">Sample testing in progress. Images are previews. Live ordering opens after production checks; you can request a quote now.</p>}
+      {!onSale && <p class="note body-s">Not on sale yet. We’re still testing this one. Ask for a quote and we’ll tell you when it’s ready.</p>}
       <p class="row gap-12" style="align-items:baseline"><span class="display-m" data-price>{money(startPrice)}</span><span class="body-m">CAD · free Toronto pickup</span></p>
       <p class="body-l">{blurbs[p.slug]}{p.fits && ` Fits ${p.fits}.`}</p>
+      {copy && <p class="body-m">{copy.about}</p>}
+      {copy && <div class="gets"><h2 class="label-l">What you get</h2><ul class="body-m">{copy.get.map((g) => <li>{g}</li>)}</ul></div>}
 
       {p.options.size && (
         <fieldset class="opt"><legend class="mono-s">Size</legend>
@@ -130,18 +137,19 @@ const details = [
         </fieldset>
       )}
 
-      {(p.addOns ?? []).map((a) => (
+      {onSale && (p.addOns ?? []).map((a) => (
         <label class="check"><input type="checkbox" data-addon={a.label} /> Add {a.label} (+{money(a.price)})</label>
       ))}
-      {mto && <label class="check"><input type="checkbox" data-gift /> Add a gift note (free)</label>}
+      {mto && onSale && <label class="check"><input type="checkbox" data-gift /> Add a gift note (free)</label>}
       <div class="field opt" data-gift-field hidden><label for="gift">Gift note</label><textarea id="gift" class="textarea" name="Gift note" maxlength="200"></textarea></div>
 
       <p class="body-s">Need a different size, a new design, or a print from your own file? <a href={`/custom?product=${p.slug}`}>Request a custom version of {p.name}</a>.</p>
-      {p.setupFee && <p class="body-s" aria-live="polite" data-setup-note>Logo setup adds {money(p.setupFee)} per uploaded design. One with a logo totals {money(startPrice + p.setupFee)} CAD before shipping and tax.</p>}
-      <div class="buy__row">
+      {onSale && p.setupFee && <p class="body-s" aria-live="polite" data-setup-note>Logo setup adds {money(p.setupFee)} per uploaded design. One with a logo totals {money(startPrice + p.setupFee)} CAD before shipping and tax.</p>}
+      {!onSale && <a class="btn btn--primary" href={quoteHref}>Ask for a quote</a>}
+      {onSale && <div class="buy__row">
         <div class="qty" role="group" aria-label="Quantity"><button type="button" data-q="-1" aria-label="One fewer">–</button><output data-qty>1</output><button type="button" data-q="1" aria-label="One more">+</button></div>
         <button class="btn btn--primary buy__add" data-add>Add to bag · <span data-total>{money(startPrice)}</span></button>
-      </div>
+      </div>}
       {p.bulk && <p class="mono-s kicker">{p.bulk.map((b) => `${b.min}+ ${money(b.price)} each`).join(' · ')}</p>}
       {mto && site.holidayCutoff && <p class="note body-s" data-cutoff="2026-12-05T00:00:00-05:00" hidden>Order custom work by {site.holidayCutoff}. We email a proof before we print.</p>}
       <div class="row gap-8 wrap">{(mto ? ['Proof before print', 'Made in 5–7 days'] : ['Ships in 1–2 days', 'Toronto pickup']).concat(p.led ? ['USB LED · approval check required'] : []).map((t) => <span class="tag">{t}</span>)}</div>
@@ -156,7 +164,7 @@ const details = [
   <section class="section section--dark on-dark">
     <div class="container how">
       <div class="stack gap-16"><p class="mono-m kicker">How it works</p><h2 class="display-m">{mto ? 'Proof first. Then we print.' : 'Printed, packed, ready.'}</h2></div>
-      {(mto ? [['01', 'Order', 'Choose your options and check out with Stripe.'], ['02', 'We proof', 'You get a digital preview by email within 24 hours.'], ['03', 'We print', '5–7 days after you approve. Pickup or ship.']] : [['01', 'Order', 'Check out securely with Stripe.'], ['02', 'Packed', 'Ships in 1–2 business days.'], ['03', 'Or pick up', 'Free pickup in Toronto’s east end.']]).map(([n, t, d]) => (
+      {(mto ? [onSale ? ['01', 'Order', 'Choose your options and check out with Stripe.'] : ['01', 'Ask', 'Tell us what you want and we send a price.'], ['02', 'We proof', 'You get a digital preview by email within 24 hours.'], ['03', 'We print', '5–7 days after you approve. Pickup or ship.']] : [['01', 'Order', 'Check out securely with Stripe.'], ['02', 'Packed', 'Ships in 1–2 business days.'], ['03', 'Or pick up', 'Free pickup in Toronto’s east end.']]).map(([n, t, d]) => (
         <div class="how__card"><span class="mono-m kicker">{n}</span><h3 class="display-s">{t}</h3><p class="body-m">{d}</p></div>
       ))}
     </div>
@@ -169,7 +177,7 @@ const details = [
 
   <div class="sticky-buy">
     <div><p class="label-l" data-total-sticky>{money(startPrice)}</p>{mto && site.holidayCutoff && <p class="mono-s kicker" data-cutoff="2026-12-05T00:00:00-05:00" hidden>Order by {site.holidayCutoff}</p>}</div>
-    <button class="btn btn--primary" data-add-sticky>Add to bag</button>
+    {onSale ? <button class="btn btn--primary" data-add-sticky>Add to bag</button> : <a class="btn btn--primary" href={quoteHref}>Ask for a quote</a>}
   </div>
 </BaseLayout>
 
@@ -211,12 +219,14 @@ const details = [
     const u = unit();
     const total = u * qty + (setup && files.some(Boolean) ? setup : 0);
     form.querySelector('[data-price]')!.textContent = money(u);
-    form.querySelector('[data-total]')!.textContent = money(total);
+    const totalEl = form.querySelector('[data-total]');
+    if (totalEl) totalEl.textContent = money(total);
     const note = form.querySelector('[data-setup-note]');
     if (note) note.textContent = files.some(Boolean)
       ? `Logo setup ${money(setup)} included. Item subtotal ${money(total)} CAD before shipping and tax.`
       : `Add a logo for ${money(setup)} per design. Subtotal with a logo: ${money(total + setup)} CAD before shipping and tax.`;
-    form.querySelector('[data-qty]')!.textContent = String(qty);
+    const qtyEl = form.querySelector('[data-qty]');
+    if (qtyEl) qtyEl.textContent = String(qty);
     document.querySelector('[data-total-sticky]')!.textContent = money(total);
     const colour = form.querySelector<HTMLInputElement>('.swatch input:checked');
     const name = form.querySelector('[data-colour-name]');
@@ -297,6 +307,7 @@ const details = [
 
   const add = (e: Event) => {
     e.preventDefault();
+    if (d.quote) { location.href = d.quote; return; }
     const err = form.querySelector('[data-error]')!;
     err.textContent = '';
     if (!form.reportValidity()) return;
@@ -309,7 +320,7 @@ const details = [
     window.dispatchEvent(new Event('cart:open'));
   };
   form.addEventListener('submit', add);
-  document.querySelector('[data-add-sticky]')!.addEventListener('click', (e) => { form.scrollIntoView({ behavior: 'smooth' }); add(e); });
+  document.querySelector('[data-add-sticky]')?.addEventListener('click', (e) => { form.scrollIntoView({ behavior: 'smooth' }); add(e); });
   repaint(); swapImage();
   track('view_item',{currency:site.currency,value:unit(),items:[{item_id:d.slug,item_name:d.name,price:unit(),quantity:1}]});
 </script>
@@ -319,6 +330,8 @@ const details = [
   .variant-examples figure { margin:0 }
   .variant-examples img { width:100%; aspect-ratio:1; object-fit:contain; background:#f6f3ed; border-radius:8px }
 
+  .gets { display: flex; flex-direction: column; gap: 10px; }
+  .gets ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
   .crumbs { padding-block: 28px; color: var(--muted); }
   .crumbs a:hover { color: var(--ink); }
   .pdp { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 64px; padding-bottom: 96px; align-items: start; }
